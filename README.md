@@ -2,15 +2,12 @@
 ![IndicSetu Banner](apps/web/public/banner.png)
 Indic language translation **API** for developers — English ↔ 22 Indic languages via AI4Bharat IndicTrans2.
 
-| | |
+| Item | Value |
 |---|---|
-| **Product** | IndicSetu |
-<!-- | **API** | `https://api.indicsetu.com` | -->
-| **API** | `https://api.indicsetu.krishiora.com` |
-<!-- | **Console** | `https://indicsetu.com` | -->
-| **Console** | `https://indicsetu.krishiora.com` |
-<!-- | **OpenAPI** | `https://api.indicsetu.com/docs` | -->
-| **OpenAPI** | `https://api.indicsetu.krishiora.com/docs` |
+| Product | IndicSetu |
+| API | `https://api.indicsetu.krishiora.com` |
+| Console | `https://indicsetu.krishiora.com` |
+| OpenAPI | `https://api.indicsetu.krishiora.com/docs` |
 
 ## Monorepo layout
 
