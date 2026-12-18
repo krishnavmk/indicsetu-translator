@@ -1,0 +1,18 @@
+{
+  "recorded_on": "2026-12-18",
+  "audit_tool": "pip-audit",
+  "reported_vulnerabilities": 0,
+  "audited_dependency_count": 111,
+  "skipped_dependencies": [
+    {
+      "name": "en-core-web-sm",
+      "reason": "Dependency not found on PyPI and could not be audited: en-core-web-sm (3.8.0)"
+    },
+    {
+      "name": "indictranstoolkit",
+      "reason": "Dependency not found on PyPI and could not be audited: indictranstoolkit (1.1.1+indicsetu.1)"
+    }
+  ],
+  "toolkit_review": "Upstream 1.1.1 separately audited; local patch only changes a tokenizer import, package metadata and whitespace. Full source and licenses retained.",
+  "candidate_effective_inventory_audit": "No known vulnerabilities reported after mapping local toolkit version to upstream 1.1.1 for the separate reviewed comparison."
+}

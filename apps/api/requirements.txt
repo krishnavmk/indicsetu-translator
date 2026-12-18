@@ -1,0 +1,28 @@
+transformers==5.27.1
+torch==2.13.0
+accelerate>=1.16.0,<2
+sentencepiece>=0.1.99
+# Install from the apps/api directory (the Docker build uses /app).
+./vendor/indictranstoolkit
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+stripe>=9.0.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0.0
+PyJWT>=2.15.0,<3
+python-multipart>=0.0.9
+python-dotenv>=1.0.0
+razorpay>=1.4.1
+langdetect>=1.0.9
+spacy>=3.0.0
+emoji>=2.0.0
+psycopg2-binary==2.9.9
+pypdf>=6.21.4,<7
+python-docx>=1.0.0
+
+# Security floors for shared HTTP/cache/build dependencies.
+filelock>=4.3.0,<5
+certifi>=2026.10.18
+urllib3>=2.8.0,<3
+setuptools>=84.1.0

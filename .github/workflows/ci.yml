@@ -1,0 +1,132 @@
+# CI only — no deploy, no image push (local test + VPS come later)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Source and history secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install checksum-verified Gitleaks
+        env:
+          VERSION: 8.30.1
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/gitleaks-checksums.txt" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_checksums.txt"
+          EXPECTED=$(awk -v name="gitleaks_${VERSION}_linux_x64.tar.gz" '$2 == name {print $1}' "$RUNNER_TEMP/gitleaks-checksums.txt")
+          test -n "$EXPECTED"
+          echo "$EXPECTED  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan current source and all fetched history
+        run: |
+          "$RUNNER_TEMP/gitleaks" dir . --redact=100 --no-banner
+          "$RUNNER_TEMP/gitleaks" git . --log-opts=--all --redact=100 --no-banner
+
+  api-syntax:
+    name: API syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Parse API modules
+        run: python -c "import ast, pathlib; [ast.parse(p.read_text()) for p in pathlib.Path('apps/api').glob('*.py')]"
+
+      - name: Run tests without model downloads or services
+        working-directory: apps/api
+        run: python -m unittest test_runtime_config test_model_revisions test_multilingual test_translation_endpoint test_revenue_path_contracts
+
+      - name: Verify publication exporter safety
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Requirements file present
+        run: test -f apps/api/requirements.txt && test -f apps/api/Dockerfile
+
+  model-compatibility:
+    name: Transformers model compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/api/requirements.txt
+      - name: Install CPU inference dependencies
+        working-directory: apps/api
+        run: |
+          python -m pip install 'torch==2.13.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'transformers==5.27.1' sentencepiece ./vendor/indictranstoolkit
+      - name: Verify model and processor compatibility without downloads
+        working-directory: apps/api
+        run: python -m unittest test_model_compatibility
+
+  api-privacy:
+    name: Privacy API and PostgreSQL integration
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_PASSWORD: synthetic-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install fastapi httpx httpx2 psycopg2-binary 'PyJWT>=2.15.0,<3'
+      - name: Run privacy regression tests
+        working-directory: apps/api
+        env:
+          PRIVACY_TEST_DATABASE_URL: postgresql://postgres:synthetic-ci-only@localhost:5432/postgres
+        run: python -m unittest test_privacy_controls test_privacy_postgres
+
+  web-build:
+    name: Web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install, lint and build
+        working-directory: apps/web
+        env:
+          VITE_API_BASE: http://127.0.0.1:5001
+          VITE_RAZORPAY_KEY: ""
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Upload build artifact (CI only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+          retention-days: 7

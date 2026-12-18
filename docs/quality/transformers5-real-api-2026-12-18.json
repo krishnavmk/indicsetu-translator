@@ -1,0 +1,34 @@
+{
+  "environment": "production mode, local disposable PostgreSQL, offline pinned model cache",
+  "synthetic_data_only": true,
+  "external_payment_services_disabled": true,
+  "cases": [
+    {
+      "input": "Good morning.",
+      "source_lang": "eng_Latn",
+      "target_lang": "hin_Deva",
+      "output": "सुप्रभात.",
+      "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+      "credits_charged": 13,
+      "history_id": 1
+    },
+    {
+      "input": "यह एक परीक्षण है।",
+      "source_lang": "hin_Deva",
+      "target_lang": "eng_Latn",
+      "output": "This is a test।",
+      "model": "ai4bharat/indictrans2-indic-en-dist-200M",
+      "credits_charged": 17,
+      "history_id": 2
+    },
+    {
+      "input": "यह एक परीक्षण है।",
+      "source_lang": "hin_Deva",
+      "target_lang": "kan_Knda",
+      "output": "ಇದು ಒಂದು ಪರೀಕ್ಷೆಯಾಗಿದೆ।",
+      "model": "ai4bharat/indictrans2-indic-indic-dist-320M",
+      "credits_charged": 17,
+      "history_id": 3
+    }
+  ]
+}

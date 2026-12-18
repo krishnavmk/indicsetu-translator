@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+      args:
+        TORCH_BACKEND: cuda
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Set a strong JWT_SECRET in .env}
+      DATABASE_URL: ${DATABASE_URL:?Set the private PostgreSQL connection URL in .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://indicsetu.krishiora.com}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      MOBILE_APP_SECRET: ${MOBILE_APP_SECRET:-}
+      SEED_TEST_KEY: "false"
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    ports:
+      - "5001:5001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
+volumes:
+  hf-cache:

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+venv/
+env/
+.env
+
+# Local Databases (we don't want to copy your dev DB into the clean container)
+*.db
+*.sqlite3
+translations.db
+
+# Cached HuggingFace models (prevents 10GB+ build contexts)
+.cache/
+local_models/
+
+# Git
+.git/
+.gitignore
+
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+onnx/
+
+**/build/
+**/*.egg-info/
+**/*.so
+vendor/indictranstoolkit/IndicTransToolkit/processor.c

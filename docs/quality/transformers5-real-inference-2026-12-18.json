@@ -1,0 +1,537 @@
+{
+  "recorded_on": "2026-12-18",
+  "platform": {
+    "system": "Darwin",
+    "architecture": "arm64"
+  },
+  "synthetic_data_only": true,
+  "checkpoint_downloads_sha256_verified": true,
+  "comparisons": [
+    {
+      "direction": "en-indic",
+      "reference": {
+        "device": "cpu",
+        "torch": "2.13.0",
+        "transformers": "4.57.6",
+        "toolkit": "1.1.1",
+        "generation": {
+          "num_beams": 4,
+          "use_cache": false,
+          "max_length": 512,
+          "repetition_penalty": 1.2
+        },
+        "checkpoints": [
+          {
+            "direction": "en-indic",
+            "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+            "revision": "2cfd0a20057756d756bf3e53528f492afc52f91a",
+            "weights_sha256": "0039e4304e9889acc5c8350a193311d07aa5399b6d9fb0445e8fde19e3533bb5",
+            "source_lang": "eng_Latn",
+            "target_lang": "hin_Deva",
+            "input_ids": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4,
+                15,
+                2206,
+                989,
+                5,
+                2
+              ],
+              [
+                4,
+                15,
+                4924,
+                2870,
+                8844,
+                3706,
+                916,
+                5703,
+                48,
+                8844,
+                3706,
+                753,
+                5703,
+                5,
+                2
+              ]
+            ],
+            "output_ids": [
+              [
+                2,
+                17774,
+                56546,
+                6,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                14002,
+                23314,
+                1324,
+                4850,
+                23,
+                14002,
+                23314,
+                1059,
+                4850,
+                25,
+                8386,
+                591,
+                6,
+                2
+              ]
+            ],
+            "cases": [
+              {
+                "input": "Good morning.",
+                "output": "सुप्रभात।"
+              },
+              {
+                "input": "Email help@example.invalid at 10:00.",
+                "output": "help@example.invalid को 10:00 पर ईमेल करें।"
+              }
+            ],
+            "elapsed_seconds": 1.447
+          }
+        ]
+      },
+      "candidate": {
+        "device": "cpu",
+        "torch": "2.13.0",
+        "transformers": "5.27.1",
+        "toolkit": "1.1.1+indicsetu.1",
+        "generation": {
+          "num_beams": 4,
+          "use_cache": false,
+          "max_length": 512,
+          "repetition_penalty": 1.2
+        },
+        "checkpoints": [
+          {
+            "direction": "en-indic",
+            "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+            "revision": "2cfd0a20057756d756bf3e53528f492afc52f91a",
+            "weights_sha256": "0039e4304e9889acc5c8350a193311d07aa5399b6d9fb0445e8fde19e3533bb5",
+            "source_lang": "eng_Latn",
+            "target_lang": "hin_Deva",
+            "input_ids": [
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                4,
+                15,
+                2206,
+                989,
+                5,
+                2
+              ],
+              [
+                4,
+                15,
+                4924,
+                2870,
+                8844,
+                3706,
+                916,
+                5703,
+                48,
+                8844,
+                3706,
+                753,
+                5703,
+                5,
+                2
+              ]
+            ],
+            "output_ids": [
+              [
+                2,
+                17774,
+                56546,
+                6,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                14002,
+                23314,
+                1324,
+                4850,
+                23,
+                14002,
+                23314,
+                1059,
+                4850,
+                25,
+                8386,
+                591,
+                6,
+                2
+              ]
+            ],
+            "cases": [
+              {
+                "input": "Good morning.",
+                "output": "सुप्रभात।"
+              },
+              {
+                "input": "Email help@example.invalid at 10:00.",
+                "output": "help@example.invalid को 10:00 पर ईमेल करें।"
+              }
+            ],
+            "elapsed_seconds": 1.587
+          }
+        ],
+        "baseline_exact_match": true
+      }
+    },
+    {
+      "direction": "indic-en",
+      "reference": {
+        "device": "cpu",
+        "torch": "2.13.0",
+        "transformers": "4.57.6",
+        "toolkit": "1.1.1",
+        "generation": {
+          "num_beams": 4,
+          "use_cache": false,
+          "max_length": 512,
+          "repetition_penalty": 1.2
+        },
+        "checkpoints": [
+          {
+            "direction": "indic-en",
+            "model": "ai4bharat/indictrans2-indic-en-dist-200M",
+            "revision": "d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+            "weights_sha256": "a9bff20ae94712db41c8dc99d2e381eb456ddccbcd48cb2c7cf077ccc5bc58d8",
+            "source_lang": "hin_Deva",
+            "target_lang": "eng_Latn",
+            "input_ids": [
+              [
+                8,
+                4,
+                72,
+                34,
+                2871,
+                11,
+                7,
+                2
+              ],
+              [
+                1,
+                1,
+                1,
+                8,
+                4,
+                41881,
+                7,
+                2
+              ]
+            ],
+            "output_ids": [
+              [
+                2,
+                48,
+                14,
+                17,
+                13,
+                760,
+                4,
+                2
+              ],
+              [
+                2,
+                7926,
+                4,
+                2,
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "cases": [
+              {
+                "input": "यह एक परीक्षण है।",
+                "output": "It's a test."
+              },
+              {
+                "input": "नमस्ते।",
+                "output": "Hello."
+              }
+            ],
+            "elapsed_seconds": 0.839
+          }
+        ]
+      },
+      "candidate": {
+        "device": "cpu",
+        "torch": "2.13.0",
+        "transformers": "5.27.1",
+        "toolkit": "1.1.1+indicsetu.1",
+        "generation": {
+          "num_beams": 4,
+          "use_cache": false,
+          "max_length": 512,
+          "repetition_penalty": 1.2
+        },
+        "checkpoints": [
+          {
+            "direction": "indic-en",
+            "model": "ai4bharat/indictrans2-indic-en-dist-200M",
+            "revision": "d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+            "weights_sha256": "a9bff20ae94712db41c8dc99d2e381eb456ddccbcd48cb2c7cf077ccc5bc58d8",
+            "source_lang": "hin_Deva",
+            "target_lang": "eng_Latn",
+            "input_ids": [
+              [
+                8,
+                4,
+                72,
+                34,
+                2871,
+                11,
+                7,
+                2
+              ],
+              [
+                1,
+                1,
+                1,
+                8,
+                4,
+                41881,
+                7,
+                2
+              ]
+            ],
+            "output_ids": [
+              [
+                2,
+                48,
+                14,
+                17,
+                13,
+                760,
+                4,
+                2
+              ],
+              [
+                2,
+                7926,
+                4,
+                2,
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "cases": [
+              {
+                "input": "यह एक परीक्षण है।",
+                "output": "It's a test."
+              },
+              {
+                "input": "नमस्ते।",
+                "output": "Hello."
+              }
+            ],
+            "elapsed_seconds": 1.156
+          }
+        ],
+        "baseline_exact_match": true
+      }
+    },
+    {
+      "direction": "indic-indic",
+      "reference": {
+        "device": "cpu",
+        "torch": "2.13.0",
+        "transformers": "4.57.6",
+        "toolkit": "1.1.1",
+        "generation": {
+          "num_beams": 4,
+          "use_cache": false,
+          "max_length": 512,
+          "repetition_penalty": 1.2
+        },
+        "checkpoints": [
+          {
+            "direction": "indic-indic",
+            "model": "ai4bharat/indictrans2-indic-indic-dist-320M",
+            "revision": "ffb7582b6d43791f1fb26b2153fc065f2e9ea575",
+            "weights_sha256": "3d1b4fc8060f43405031d3f5730e760375591cfdb9bc600755b8773229219f86",
+            "source_lang": "hin_Deva",
+            "target_lang": "kan_Knda",
+            "input_ids": [
+              [
+                8,
+                14,
+                72,
+                34,
+                2871,
+                11,
+                7,
+                2
+              ],
+              [
+                1,
+                1,
+                1,
+                8,
+                14,
+                41881,
+                7,
+                2
+              ]
+            ],
+            "output_ids": [
+              [
+                2,
+                172,
+                286,
+                1612,
+                3263,
+                4,
+                2
+              ],
+              [
+                2,
+                1870,
+                4,
+                2,
+                1,
+                1,
+                1
+              ]
+            ],
+            "cases": [
+              {
+                "input": "यह एक परीक्षण है।",
+                "output": "ಇದು ಒಂದು ಪರೀಕ್ಷೆಯಾಗಿದೆ."
+              },
+              {
+                "input": "नमस्ते।",
+                "output": "ಹಲೋ."
+              }
+            ],
+            "elapsed_seconds": 1.01
+          }
+        ]
+      },
+      "candidate": {
+        "device": "cpu",
+        "torch": "2.13.0",
+        "transformers": "5.27.1",
+        "toolkit": "1.1.1+indicsetu.1",
+        "generation": {
+          "num_beams": 4,
+          "use_cache": false,
+          "max_length": 512,
+          "repetition_penalty": 1.2
+        },
+        "checkpoints": [
+          {
+            "direction": "indic-indic",
+            "model": "ai4bharat/indictrans2-indic-indic-dist-320M",
+            "revision": "ffb7582b6d43791f1fb26b2153fc065f2e9ea575",
+            "weights_sha256": "3d1b4fc8060f43405031d3f5730e760375591cfdb9bc600755b8773229219f86",
+            "source_lang": "hin_Deva",
+            "target_lang": "kan_Knda",
+            "input_ids": [
+              [
+                8,
+                14,
+                72,
+                34,
+                2871,
+                11,
+                7,
+                2
+              ],
+              [
+                1,
+                1,
+                1,
+                8,
+                14,
+                41881,
+                7,
+                2
+              ]
+            ],
+            "output_ids": [
+              [
+                2,
+                172,
+                286,
+                1612,
+                3263,
+                4,
+                2
+              ],
+              [
+                2,
+                1870,
+                4,
+                2,
+                1,
+                1,
+                1
+              ]
+            ],
+            "cases": [
+              {
+                "input": "यह एक परीक्षण है।",
+                "output": "ಇದು ಒಂದು ಪರೀಕ್ಷೆಯಾಗಿದೆ."
+              },
+              {
+                "input": "नमस्ते।",
+                "output": "ಹಲೋ."
+              }
+            ],
+            "elapsed_seconds": 1.161
+          }
+        ],
+        "baseline_exact_match": true
+      }
+    }
+  ]
+}

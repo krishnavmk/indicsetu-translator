@@ -1,0 +1,77 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.sw?
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+apps/api/local_models/
+apps/api/onnx/
+apps/api/*.db
+**/.cache/
+
+# Node
+**/node_modules/
+apps/dashboard/dist/
+apps/dashboard/dist-ssr/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary browser automation sessions
+.playwright-cli/
+
+# Private credentials, runtime data and generated artifacts
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+backups/
+uploads/
+exports/
+apps/web/dist/
+apps/web/dist-ssr/
+
+# Local database dumps and audit reports
+*.dump
+backup_*.sql
+backup_*.sql.gz
+.security-audit/
+
+# Native extension build products
+**/build/
+**/*.egg-info/
+**/*.so
+apps/api/vendor/indictranstoolkit/IndicTransToolkit/processor.c
+
+# Regenerated for every frontend build
+apps/web/public/THIRD_PARTY_LICENSES.txt
+
+# Local authentication files
+.npmrc
+.pypirc
+.netrc
+.ssh/
+.aws/
+.azure/
+.gnupg/
+id_rsa
+id_ed25519
+*.p8
+*.jks
+*.keystore

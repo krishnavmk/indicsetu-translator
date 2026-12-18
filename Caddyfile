@@ -1,0 +1,93 @@
+indicsetu.krishiora.com {
+	# Path-based routing for API endpoints
+	handle /health* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /docs* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /openapi.json {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /translate* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /api/v1/translate* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /auth* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /api_keys* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /billing* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /user* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /pricing* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /analytics* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /v1* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /languages* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+
+	# Everything else goes to the frontend web app
+	handle {
+		reverse_proxy web:80
+	}
+}
+
+# Local / IP-only smoke test (http://localhost:8080)
+:8080 {
+	handle /health* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /docs* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /openapi.json {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /translate* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /api/v1/translate* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /auth* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /api_keys* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /billing* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /user* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /pricing* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /analytics* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /v1* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle /languages* {
+		reverse_proxy {$API_HOST:api}:5001
+	}
+	handle {
+		reverse_proxy web:80
+	}
+}

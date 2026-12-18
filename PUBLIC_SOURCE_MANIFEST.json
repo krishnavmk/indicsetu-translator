@@ -1,0 +1,560 @@
+{
+  "public_repository": "krishnavmk/indicsetu-translator",
+  "history_included": false,
+  "excluded_business_files": [
+    "docs/business_roadmap.md",
+    "docs/cost_breakdown.md",
+    "docs/first_revenue.md",
+    "docs/marketing_plan.md"
+  ],
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "fd0f99dc5ebcdd967027db878fd6b84e379fca4a07c59bd2c69bb4ef739e3dac"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "37e06c82c13ac74ff3437b25a0ae6da5925dc24954bd34c05023ac369408e650"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "a444631595c63ef89ce757523095ec6e9083af366e65f2af523ff93acfca52ba"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "7562cf7afe9b8e48d803a52c3a5ce010401c40a6d5cd53b49ec12d1b7f98f3fb"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "98cabc455eba202d3c4723b0357488582e20359e58dc65c60ddea9583ed42d56"
+    },
+    {
+      "path": "Caddyfile",
+      "sha256": "9d57226e54395e65aec2eac791be4e9d3a301422abf925a1960cc7879ab549bb"
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "sha256": "99922194e7c215fcd2d70f8ef9eb4bd99f0283f4fff0e5a6171ad125adb3fa04"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "sha256": "db6bf1e4cfeeb5160daa8088d43e80cbad9bb1437fc0588b2a7320613bb910d4"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "f7b58e8d085f6fd8e4a52302f311770a5fd9c26e9394f30b12e8627a2d548d8a"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "ea486330a1358724695a0bf1e7f6b985e5c5b49b31ef17838ed2734e7d1d9546"
+    },
+    {
+      "path": "apps/api/.dockerignore",
+      "sha256": "e7d2c16f476d4efec77ab69aa7e438b6dd4735148c88f426424768995b92a7a6"
+    },
+    {
+      "path": "apps/api/.env.example",
+      "sha256": "f04053ee2b320aa5acb421f456e416764ae01fdb1ac2ebb401989c1793e02a71"
+    },
+    {
+      "path": "apps/api/.gitignore",
+      "sha256": "06a736c90420b469d47d93c0950abfd6578ac461a3ede4227507b830bd8b0316"
+    },
+    {
+      "path": "apps/api/Dockerfile",
+      "sha256": "dbe6dc1d9887c58fe70ee8e3af902e78f3c94c8ae24a54bda8f988d7342913b7"
+    },
+    {
+      "path": "apps/api/README.md",
+      "sha256": "c8843deb352525ca05aabeb10608bf8e97adfb823cbdcfa9d64842c80205c156"
+    },
+    {
+      "path": "apps/api/backend_server.py",
+      "sha256": "40d6e48972834b8f4dff93bc37361c1b5dc2f9e98bd853829c5afb864668d8bc"
+    },
+    {
+      "path": "apps/api/benchmark_indicsetu.py",
+      "sha256": "fe2a7c3f0d1fc6637f2d0b352a829eaee12b6e3432a8c1a7313d74718f362f23"
+    },
+    {
+      "path": "apps/api/custom_export.py",
+      "sha256": "5b068c3f8acf1b05127f500dfe849f7826b96c2c0e9e499be93bdec4443590c3"
+    },
+    {
+      "path": "apps/api/docker-compose.yml",
+      "sha256": "13314e9f18e0ac48c4dc746644970741b5973ffcbffd6120dc878b48f8d64747"
+    },
+    {
+      "path": "apps/api/download_models.py",
+      "sha256": "487bdf6700f1615d3690c64d8271a6757394613b8c2f41b119ad838c944eed43"
+    },
+    {
+      "path": "apps/api/export_to_onnx.py",
+      "sha256": "e970d2fd804ecb823c816f18b487b31f02da6c4bf02c027b3326d07245bfbf2b"
+    },
+    {
+      "path": "apps/api/indictrans/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "apps/api/indictrans/PROVENANCE.json",
+      "sha256": "53a0766cb51767f7990bfc3184a7501cceea6d33a0ffa98a8fb8fa247d7d2947"
+    },
+    {
+      "path": "apps/api/indictrans/README.md",
+      "sha256": "73805397e1f8c6cfd9a658435f7d4f9183b5735528b613f1d75bce5cf65bdbf5"
+    },
+    {
+      "path": "apps/api/indictrans/UPSTREAM_MODEL_LICENSE",
+      "sha256": "383258420065a19d9fef0daf00d10792d3f8a5ccf783d94a91f5d6755386615b"
+    },
+    {
+      "path": "apps/api/indictrans/__init__.py",
+      "sha256": "a9a5a7afba8a6dc567dfb9de0b90e765ad240c83d840d085303278c9505badde"
+    },
+    {
+      "path": "apps/api/indictrans/configuration_indictrans.py",
+      "sha256": "a7988e40e1c9c07984e4f110052c1eade924caabaa18af83366f9de19cb0f181"
+    },
+    {
+      "path": "apps/api/indictrans/modeling_indictrans.py",
+      "sha256": "4488457db1ef6adf5a4d6ce7d02f95fc277198baf9b4f85e5336fd5dd1ce1eff"
+    },
+    {
+      "path": "apps/api/indictrans/tokenization_indictrans.py",
+      "sha256": "01dff8201868e395ea682eeda86cc9789a9c1e2381bfecf341b374a4a95c742f"
+    },
+    {
+      "path": "apps/api/model_loader.py",
+      "sha256": "729168c0bc9bf4aabd732a48e400c9f7d4abe10ca537d065b7435bbafab54900"
+    },
+    {
+      "path": "apps/api/model_revisions.py",
+      "sha256": "b2c453b6211b8a694eaf1978f2aeee379d988f9bfc101cf073c1a9f7a404a481"
+    },
+    {
+      "path": "apps/api/multilingual.py",
+      "sha256": "9e6747c5215dd150ff1108d8045c42abe94c873ea87b49450986a5b7e52227f4"
+    },
+    {
+      "path": "apps/api/pad_checkpoint.py",
+      "sha256": "538fb36d2119b2ce4dd177aca6463affa6c12a0e7a2f9b1f3e7b2746b065c977"
+    },
+    {
+      "path": "apps/api/privacy_controls.py",
+      "sha256": "11bd8123ff0f7e86ce13c11e1faff3dc3d3eeccba8960d9d370014c0e624a19c"
+    },
+    {
+      "path": "apps/api/privacy_incidents.py",
+      "sha256": "5fda83e720fcf8efc5f41f518b31fd8b0b16657f1c6180d522805ecfb59896d0"
+    },
+    {
+      "path": "apps/api/privacy_lifecycle.py",
+      "sha256": "98414a01300028c7a31fe2c2fba63210ac36dc2d94b17fe779b787cce3fcf5ad"
+    },
+    {
+      "path": "apps/api/requirements.txt",
+      "sha256": "2b1528ee5656e10ac14a73100bc7ed03bf5cdb383a41f454b42451556cb052f3"
+    },
+    {
+      "path": "apps/api/runtime_config.py",
+      "sha256": "958b77d3e942d76ab59f9bef763a2d997fe4f97fc834bfd8f7f87799c0e4f71c"
+    },
+    {
+      "path": "apps/api/test_model_compatibility.py",
+      "sha256": "c1385d595af2dc92da20d6353c8d0fdb2cc60adb5e2bbf3f30f0123e677df08d"
+    },
+    {
+      "path": "apps/api/test_model_revisions.py",
+      "sha256": "65b74abe002228bf5cb58d670cc1a41ac195db2d035c718a590a62adc0429b99"
+    },
+    {
+      "path": "apps/api/test_multilingual.py",
+      "sha256": "b4d9b7a77bcf443d89c9d72b3bde7115cbb2eddc157f36d1494a91f07fa6e3a0"
+    },
+    {
+      "path": "apps/api/test_placeholders.py",
+      "sha256": "4c2d7e92590b78a84f5aced1ecf99ae98a9ce5892718539c52e4804e19ad2370"
+    },
+    {
+      "path": "apps/api/test_privacy_controls.py",
+      "sha256": "683dabd2bc41daaa87faba9f6d20676382ac6f6ca6ec3f5de7af5515584d0423"
+    },
+    {
+      "path": "apps/api/test_privacy_postgres.py",
+      "sha256": "b28185af5fa9c8eaecd61a2d142d9483659e8b690e7bcad5fbe80d0473ec26ca"
+    },
+    {
+      "path": "apps/api/test_revenue_path_contracts.py",
+      "sha256": "654c5c35407934a99ba92bc134a423fefad0c04fc1505b49bd8bc11ab29939b3"
+    },
+    {
+      "path": "apps/api/test_runtime_config.py",
+      "sha256": "56a851bcc9f3d740d19da506c76cfb4f6d46b02821f1f293996ed124f86da674"
+    },
+    {
+      "path": "apps/api/test_translation_endpoint.py",
+      "sha256": "6791b06941f3216246fa7fd23ff00496482dfb26c0eead0471d89e48c1f4ec3e"
+    },
+    {
+      "path": "apps/api/validate_translation.py",
+      "sha256": "c995b625d4a1aa956e4352f57089422c64cef7a2f8c66fc3703cedd6d42c7525"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/INDICSETU_PATCH.md",
+      "sha256": "74c76a1f4a6846e6434134eb5c23454dfe78cafd5f2c307a5b8418c142dd3ea9"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/IndicTransToolkit/__init__.py",
+      "sha256": "7fc45fa2de2bd91fd0c0dbac56b1f229d12dee387ea9a5896f06908bc0364c01"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/IndicTransToolkit/collator.py",
+      "sha256": "629c04491d15427dda6495411f5acfca0294da10a5d9a9217e32f040f8194602"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/IndicTransToolkit/evaluator.py",
+      "sha256": "fb600482303d94803e49b5c57ef7fd11aceb0d95f999fd73917d7f90370c5859"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/IndicTransToolkit/processor.pyx",
+      "sha256": "372d0734829fc0c4f0f603972ba208c975226ed404901e47d90df4126a9d4072"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/LICENSE",
+      "sha256": "3be0a01dffc3eda371f1532a50116384d3b51695dbe30068c67419aa0923a715"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/MANIFEST.in",
+      "sha256": "3aa9f2a3dff6ad29d38d5604ac1d1b962b0533c2abe309a305ac53cc5cdec971"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/README.md",
+      "sha256": "fbafb5067f9a27146b0afb8350fe744a22731f3286a886744069416f3bea1deb"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/pyproject.toml",
+      "sha256": "8735a9c8afee957d14958b108a1c80a82cda9083ff3fdb5d479eb8495a02e8dc"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/setup.cfg",
+      "sha256": "294d88fadd0577ba82205225cc8ee39f2e0341cd2c8b00076109606837627452"
+    },
+    {
+      "path": "apps/api/vendor/indictranstoolkit/setup.py",
+      "sha256": "89da24af76d9d8bc2473ee72334dc26550e3d3f00ae088bde1c70162f48a6045"
+    },
+    {
+      "path": "apps/api/verify_model_inference.py",
+      "sha256": "c79be3c4a94b843c3effaf985ad60fa7fe5f262db316cd725722097a77088a8d"
+    },
+    {
+      "path": "apps/api/verify_tokenizer_roundtrip.py",
+      "sha256": "e5282ba410e504c92b33a949679ef89a5457e8394103e6ffe8c687e95e804ce8"
+    },
+    {
+      "path": "apps/web/.dockerignore",
+      "sha256": "f1835435b84c125b0ebfb7a7e4e75c542afc8d0be49d84a913aafaf564815cb7"
+    },
+    {
+      "path": "apps/web/.env.example",
+      "sha256": "8b5054a99f976e1cf91ea6352385240b503b135ffc3ed513f944a6b4183c03ea"
+    },
+    {
+      "path": "apps/web/.gitignore",
+      "sha256": "b7efa40e024b2985c876173926d342f1fe4f3cbf81b321ab2d72ef365096059a"
+    },
+    {
+      "path": "apps/web/.oxlintrc.json",
+      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4"
+    },
+    {
+      "path": "apps/web/Dockerfile",
+      "sha256": "64d950cfb2b471a4543a6a3654031270193a2444ec9c71c98e8ca8edc6875833"
+    },
+    {
+      "path": "apps/web/README.md",
+      "sha256": "228aae9ce57c4548bb365665aa90310230cee32e172831f066cbc54de411b811"
+    },
+    {
+      "path": "apps/web/index.html",
+      "sha256": "169ebfdacfcba6984eea13bf47375dc3841ef7d689d8cb71eed877d773dcc62b"
+    },
+    {
+      "path": "apps/web/licenses/README.md",
+      "sha256": "ac60a1dca71bd9871461b2834a270fdf712d21b4c8b0edc7aa7a1e55dac47b93"
+    },
+    {
+      "path": "apps/web/licenses/victory-vendor-LICENSE.txt",
+      "sha256": "34dee5fd5e5cc756efb5ad4d64652bce719bdf5e900ca5d7538253e737930bc4"
+    },
+    {
+      "path": "apps/web/nginx.conf",
+      "sha256": "04e2fea01cd584f4e7d6f83ce135ee149f947fbde8a0e32ab02607ed5c6f4773"
+    },
+    {
+      "path": "apps/web/package-lock.json",
+      "sha256": "d08bf039cc32921c33849da85d310db4578ff8fc243e625edaa263039bdb8151"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "4d9767f90742c727cf69a4fbd413332ac0922814d88edb9128189ea35339e6eb"
+    },
+    {
+      "path": "apps/web/public/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "apps/web/public/banner.png",
+      "sha256": "bb55f6ab468ab77e1225f1d89230ce207ab62059d02d3516ac993f1bb67885dd"
+    },
+    {
+      "path": "apps/web/public/favicon.png",
+      "sha256": "a193e7f509e1397964b6112cc579a0f4db481de743cce362f2366dd46412a219"
+    },
+    {
+      "path": "apps/web/public/favicon.svg",
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+    },
+    {
+      "path": "apps/web/public/icons.svg",
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "path": "apps/web/scripts/write-license-notices.mjs",
+      "sha256": "c933f8868191997f294fc63f50329eb621f23ff02d4a883b10feac2524577f51"
+    },
+    {
+      "path": "apps/web/src/App.css",
+      "sha256": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c"
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "sha256": "d80c2a140557dd2aa75edaa725a8934328c0f50438fc091fcff23040e39ddbff"
+    },
+    {
+      "path": "apps/web/src/api/client.ts",
+      "sha256": "c33b53626b90c5e1f1fce42d964e9b5dd58a8fc4ee89ad52bca04da0864755a7"
+    },
+    {
+      "path": "apps/web/src/assets/hero.png",
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+    },
+    {
+      "path": "apps/web/src/assets/react.svg",
+      "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5"
+    },
+    {
+      "path": "apps/web/src/assets/vite.svg",
+      "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f"
+    },
+    {
+      "path": "apps/web/src/components/DashboardLayout.tsx",
+      "sha256": "0b6e29e504a901b93e6c17ed6f8f466cbbdddad65ab61e575eb5fb5d44bf3963"
+    },
+    {
+      "path": "apps/web/src/components/PublicLayout.tsx",
+      "sha256": "f39122ec69e6f9c5ba534b2f5037a06cabf827c1e49070ab83bc36949e532e2e"
+    },
+    {
+      "path": "apps/web/src/contexts/AuthContext.tsx",
+      "sha256": "020c384c43fcb68a07fe5b86ad445163f31c3cfa176c9e19bc83343474861d52"
+    },
+    {
+      "path": "apps/web/src/contexts/auth.ts",
+      "sha256": "278ac3380f06922de5733ffb40cbafc722550d6feee4991268aba049153bb348"
+    },
+    {
+      "path": "apps/web/src/index.css",
+      "sha256": "deaafb1c4fae649f2a2e86287861c303fb2aae456f982a8d87de9b279f0782da"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "fda87c970443b0caefb52c873d51097fde02a8d6c4fff2caf4f7eb40dc0b4002"
+    },
+    {
+      "path": "apps/web/src/pages/AdminAnalytics.tsx",
+      "sha256": "c1c20e9a51ed922d5c0824f07e5dfb02db3b04347a9cc7ac53ee45e9a7d3bde6"
+    },
+    {
+      "path": "apps/web/src/pages/AdminEconomics.tsx",
+      "sha256": "97beea0a5889674458e475b4a56b2854a6b631ad8a7e0dfcd3c586201d1cdc92"
+    },
+    {
+      "path": "apps/web/src/pages/AdminOrgs.tsx",
+      "sha256": "7c850ac48180824076e43ab0d702ae22371e68b4f2a10a687d79b6328b3ccc69"
+    },
+    {
+      "path": "apps/web/src/pages/AdminOverview.tsx",
+      "sha256": "e3e539a8338df6c1d05b01a3ca76fd565fc663dc0642fa427219821273df0b9d"
+    },
+    {
+      "path": "apps/web/src/pages/AdminPlans.tsx",
+      "sha256": "bc80434df2d77336b32756e1bfcfc98de05d0fc84299698c149a55b6baffd57c"
+    },
+    {
+      "path": "apps/web/src/pages/AdminSubscriptions.tsx",
+      "sha256": "ec4d93cbd4a14f6691ccc6c772b3c3835d519d4817aed6d28dc799cd797e0ad8"
+    },
+    {
+      "path": "apps/web/src/pages/AdminTransactions.tsx",
+      "sha256": "8da82db37774012b45e1149deb89c26322c04c5d4f69fd7ff6aad5406aed44d5"
+    },
+    {
+      "path": "apps/web/src/pages/AdminUsage.tsx",
+      "sha256": "c840683d525b50d5a70b7d556a2c87c38b3f5891f8efc814f566993fe466dce9"
+    },
+    {
+      "path": "apps/web/src/pages/AdminUsers.tsx",
+      "sha256": "6fb9d967b39ab82ca82fd06ed8e27ec80dddfae668a9741330777bd63ff4163e"
+    },
+    {
+      "path": "apps/web/src/pages/Billing.tsx",
+      "sha256": "7eb66deca72e2b9144285e9e0a5659fe882f327916a9f16b7efc79c45b088050"
+    },
+    {
+      "path": "apps/web/src/pages/Documents.tsx",
+      "sha256": "3251345d138d6207ee728cad50696eff319fd27004d3949d4a881126ca668c74"
+    },
+    {
+      "path": "apps/web/src/pages/ForgotPassword.tsx",
+      "sha256": "33fe19c05517085eea37d31020f7b22d2a2b2fb2eadea8344123c653a6a33809"
+    },
+    {
+      "path": "apps/web/src/pages/History.tsx",
+      "sha256": "db8638199fa93951823cc52de41adf35c7e4abc715f586b27ed4ff91f77778b2"
+    },
+    {
+      "path": "apps/web/src/pages/Keys.tsx",
+      "sha256": "368d265fa60c5289118e6a5b516b57c09c4c5a278440d620da64c9f7ba91fecb"
+    },
+    {
+      "path": "apps/web/src/pages/Landing.tsx",
+      "sha256": "8b209b6f1318c6f226c1526c399caff28c630f616d545e30517d22886bd39362"
+    },
+    {
+      "path": "apps/web/src/pages/Login.tsx",
+      "sha256": "9d63f956bf93532c969795cfc1241bb3ff50f86ffe8b6c3e78328ec961a1df5d"
+    },
+    {
+      "path": "apps/web/src/pages/OrgMembers.tsx",
+      "sha256": "819e314219c6e2e17d00ae206d160c485b62c7c2197966a050d0315a158d466b"
+    },
+    {
+      "path": "apps/web/src/pages/Organization.tsx",
+      "sha256": "0a52c74e84861fd440d9f1000c419d139cfd5709820f30fd45c521d35c074c85"
+    },
+    {
+      "path": "apps/web/src/pages/Pricing.tsx",
+      "sha256": "56578d884ecf3bf70ff52506dbe6c434e231621fc79bae12438b752042d9e916"
+    },
+    {
+      "path": "apps/web/src/pages/Privacy.tsx",
+      "sha256": "2cb6d98c7a1cfce68ad544fd75162dd768ac64b31ee8e00288628af898ad75e3"
+    },
+    {
+      "path": "apps/web/src/pages/PrivacyRights.tsx",
+      "sha256": "29271497e6dcd24d04dcb58b306dda9536543a9434f53f2ee7dd09bc383ebe7b"
+    },
+    {
+      "path": "apps/web/src/pages/Referrals.tsx",
+      "sha256": "483f986976cc95d262f238bdee82bba0e7ff65688ece742fc674648c2850d382"
+    },
+    {
+      "path": "apps/web/src/pages/Register.tsx",
+      "sha256": "200b469bfb82a0341d2325ff1728f5135d452914754bc385657ce2312f844a8b"
+    },
+    {
+      "path": "apps/web/src/pages/Terms.tsx",
+      "sha256": "c757bca13d14f558919a99f93fb60477da9788512597aa06128f8eae52b61e16"
+    },
+    {
+      "path": "apps/web/src/pages/Translate.tsx",
+      "sha256": "74e5b54f88bcb6fa61c6f16b3767b5006063ea923dadaf683383befecb8e4a72"
+    },
+    {
+      "path": "apps/web/src/pages/Wallet.tsx",
+      "sha256": "593e32173e38009701c5f5736fa6564d59d11e8aa3828ede5c055ce822a6b18f"
+    },
+    {
+      "path": "apps/web/tsconfig.app.json",
+      "sha256": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "apps/web/tsconfig.node.json",
+      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45"
+    },
+    {
+      "path": "docker-compose.gpu.yml",
+      "sha256": "a6930a5c47ae366a464b1152e8ec5f6343e3d1bd620851377ac705f99f517ebf"
+    },
+    {
+      "path": "docker-compose.local.yml",
+      "sha256": "637817b33ba4ba49fccb24750291ed8da0b8aae46f270a96313a754f4bbf1281"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "e9b1c3583cbbc9301c16bbeb19a48d3659730c346feba661395bc62780dd20bb"
+    },
+    {
+      "path": "docs/api_documentation.md",
+      "sha256": "e60354864f5999ac7c0eaf22e51184cbca9baa99f66c3f5918df48ff36a4d072"
+    },
+    {
+      "path": "docs/dpdp-readiness.md",
+      "sha256": "b9928330634408e6bbdff38102fcc6f98c2e806cede504db8e25af4378b0ce37"
+    },
+    {
+      "path": "docs/local_setup.md",
+      "sha256": "03a6c20a20c72b5ac1169909aa53493c0e79bd4791118982cac7e560e955e8eb"
+    },
+    {
+      "path": "docs/multilingual-translation.md",
+      "sha256": "034fd5dcc1af758f09e7203a4bda196912b19f762c5362d56e0886e225cb48a1"
+    },
+    {
+      "path": "docs/quality/transformers5-dependency-audit-2026-12-18.json",
+      "sha256": "b61aa5e353302a2eb5afb8bfc011dcc442bf50f82cb6dd9fbca69e2955354d00"
+    },
+    {
+      "path": "docs/quality/transformers5-real-api-2026-12-18.json",
+      "sha256": "d77c5f50070fb5ace73983dc99ea17674c6195076b9b4906d7debb3e7942043b"
+    },
+    {
+      "path": "docs/quality/transformers5-real-inference-2026-12-18.json",
+      "sha256": "a605c5357e7e15d120006b2b582a7e60f40aae6369e0ea2f98290d4e6d517ea2"
+    },
+    {
+      "path": "docs/transformers5-migration.md",
+      "sha256": "ae1793a42c44b49fa6e49a8bb26a455abdff5baa31233146df137971970efd35"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "1f06d0f88ad40037a2e29e9e1379324b22340ae1612af54cb3e738e365591736"
+    },
+    {
+      "path": "pyrightconfig.json",
+      "sha256": "e612feb42172937466f55af47cb4166fb3fec8025fa00c0a343fd87a7a6a39cd"
+    },
+    {
+      "path": "scripts/prepare_public_source.py",
+      "sha256": "6b4f103563ff5b4bdc4180e1b02bdc9299ead3a3a49e2dc4eb4701ca1b7387f3"
+    },
+    {
+      "path": "scripts/test_prepare_public_source.py",
+      "sha256": "296e0b472dcd19430ac50ad0aa5f37fde2369466163327f7f8008f486114abe3"
+    }
+  ]
+}

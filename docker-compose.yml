@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-indicsetu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-indicsetu}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Set a strong JWT_SECRET in .env}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-indicsetu}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-indicsetu}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://indicsetu.krishiora.com}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      MOBILE_APP_SECRET: ${MOBILE_APP_SECRET:-}
+      SEED_TEST_KEY: "false"
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    expose:
+      - "5001"
+    networks:
+      - backend
+      - frontend
+    depends_on:
+      postgres:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: ${VITE_API_BASE:-https://indicsetu.krishiora.com}
+        VITE_RAZORPAY_KEY: ${VITE_RAZORPAY_KEY:-}
+    restart: unless-stopped
+    networks:
+      - frontend
+
+  caddy:
+    environment:
+      API_HOST: ${API_HOST:-api}
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - frontend
+    depends_on:
+      - web
+
+volumes:
+  pg-data:
+  hf-cache:
+  caddy-data:
+  caddy-config:
+
+networks:
+  backend:
+    internal: true
+  frontend:
