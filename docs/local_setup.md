@@ -93,7 +93,7 @@ Run revenue-path regression checks without loading models:
 python3 -m unittest apps/api/test_revenue_path_contracts.py
 ```
 
-For an admin token, `GET /v1/admin/metrics` reports inference latency, failures, rejections, and concurrency. Compare candidate models with `apps/api/benchmark_indicsetu.py --model <model-id>` before changing the production model.
+For an admin token, `GET /v1/admin/metrics` reports inference latency, failures, rejections, and concurrency. Benchmark a supported default checkpoint from `apps/api` with `python benchmark_indicsetu.py --model ai4bharat/indictrans2-en-indic-dist-200M` before changing production settings.
 
 ## 6. Stop
 
@@ -106,8 +106,44 @@ docker compose -f docker-compose.local.yml down
 | Problem | Fix |
 |---|---|
 | Docker is unavailable | Start or restart Docker Desktop, then run the start command again. |
-| Model download/authentication fails | Confirm HF_TOKEN is set in the root .env and has access to the gated models, then rebuild. |
+| Model download/authentication fails | Confirm HF_TOKEN is set in the root .env and has access to the gated models, then recreate the API container to apply environment changes. A model download does not require an image rebuild. |
 | API is slow to start | Expected while the three distilled models load. Follow the API logs. |
 | Health never reports models_loaded true | Inspect API logs; the machine may not have enough memory for all models. |
 | Port 5001 or 5173 is in use | Stop the process using the port, or adjust docker-compose.local.yml. |
 | Console cannot reach the API | Confirm API health succeeds and VITE_API_BASE is http://localhost:5001 before rebuilding the web image. |
+
+## Native development
+
+Use Python 3.12 and Node.js 22. Docker Compose is the simplest complete setup;
+when running the API directly on the host, provide a separate local PostgreSQL
+instance and set `DATABASE_URL` in `apps/api/.env` to that host/port. The hostname
+`postgres` in the root example belongs to the Compose network and does not resolve
+as a database service from a host process.
+
+```sh
+cd apps/api
+python3 -m venv venv
+. venv/bin/activate
+python -m pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+cp .env.example .env
+# Configure your local DATABASE_URL and HF_TOKEN before starting.
+uvicorn backend_server:app --host 127.0.0.1 --port 5001
+```
+
+The vendored preprocessing package is compiled during installation, so a C compiler
+and Python development tools must be available. Model revisions and safe checkpoint
+loading are shared with the Docker runtime.
+
+In another terminal, from the repository root:
+
+```sh
+cd apps/web
+cp .env.example .env
+npm ci
+npm run dev
+```
+
+Only `VITE_API_BASE` and the public Razorpay key ID belong in the web configuration.
+Database passwords, JWT secrets, HF tokens, and payment signing secrets belong in
+the backend environment. Do not enable a payment provider when testing synthetic data.

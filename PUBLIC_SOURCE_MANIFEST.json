@@ -34,7 +34,7 @@
     },
     {
       "path": "DEPLOYMENT.md",
-      "sha256": "99922194e7c215fcd2d70f8ef9eb4bd99f0283f4fff0e5a6171ad125adb3fa04"
+      "sha256": "0e3d2332b7c0b3092e2b591aa5e84b30184c51feab755274614c5855cde5e065"
     },
     {
       "path": "LICENSE",
@@ -42,7 +42,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "7fcba786a6d36d61c9223d3c2f7c27e00a1c08f41a9cac56dff67d6c2666181b"
+      "sha256": "f50707fe0fd7a8815bee893fe7034649341c760a8b9ee5e9ed4620e196179234"
     },
     {
       "path": "SECURITY.md",
@@ -278,7 +278,7 @@
     },
     {
       "path": "apps/web/README.md",
-      "sha256": "228aae9ce57c4548bb365665aa90310230cee32e172831f066cbc54de411b811"
+      "sha256": "5e6eaae6c86d56badd7bbf8e83ac9e13e0dd7e0469815a86ee813e333443136e"
     },
     {
       "path": "apps/web/index.html",
@@ -510,7 +510,7 @@
     },
     {
       "path": "docs/api_documentation.md",
-      "sha256": "e60354864f5999ac7c0eaf22e51184cbca9baa99f66c3f5918df48ff36a4d072"
+      "sha256": "7a56acf76c6fa2c7be6047acec811b17f4b42d7ac9a3385b41b466712e1ffb9e"
     },
     {
       "path": "docs/dpdp-readiness.md",
@@ -518,11 +518,15 @@
     },
     {
       "path": "docs/local_setup.md",
-      "sha256": "03a6c20a20c72b5ac1169909aa53493c0e79bd4791118982cac7e560e955e8eb"
+      "sha256": "33e24d0f1ca1164c558d126a4b68e5670791ffd2b69fb16a817e9a792f029772"
     },
     {
       "path": "docs/multilingual-translation.md",
       "sha256": "034fd5dcc1af758f09e7203a4bda196912b19f762c5362d56e0886e225cb48a1"
+    },
+    {
+      "path": "docs/public-source-audit-2026-12-18.md",
+      "sha256": "f31f88ce38092e7d9edd787a897d44e9cf47b09994339bbbb0f6abd7000289e0"
     },
     {
       "path": "docs/quality/transformers5-dependency-audit-2026-12-18.json",
@@ -556,5 +560,6 @@
       "path": "scripts/test_prepare_public_source.py",
       "sha256": "296e0b472dcd19430ac50ad0aa5f37fde2369466163327f7f8008f486114abe3"
     }
-  ]
+  ],
+  "description": "SHA-256 inventory of included source files; excludes this manifest and generated/ignored build output. The clean initial release did not inherit private Git history."
 }

@@ -1,11 +1,11 @@
 # IndicSetu API Documentation
 
-Indic translation API (IndicTrans2) for English ↔ Indic and Indic ↔ Indic (via English pivot).
+Self-hosted IndicTrans2 API for English ↔ Indic and direct Indic ↔ Indic translation. The default directional models are 200M, 200M, and 320M; see the [root README](../README.md).
 
-**Base URL (local):** `http://127.0.0.1:5001`  
-<!-- **Base URL (production):** `https://api.indicsetu.com`   -->
-**Base URL (production):** `https://api.indicsetu.krishiora.com`  
+**Local base URL:** `http://127.0.0.1:5001`
 **Interactive OpenAPI:** `/docs`
+For a deployment, use the HTTPS URL configured by its operator. This repository
+does not promise availability of a managed API endpoint.
 
 ## Translate
 
@@ -41,11 +41,18 @@ Content-Type: `application/json`
 
 | Endpoint | Notes |
 |---|---|
-| `POST /auth/register` | email + password |
+| `POST /auth/register` | email, password, current notice acknowledgment and adult confirmation |
 | `POST /auth/login` | returns JWT |
 | `GET /auth/me` | Bearer token |
 
-API keys: `GET/POST /api_keys` (Bearer).
+Before registration, fetch `GET /v1/privacy/notice` and read its current notice.
+Registration requires `privacy_acknowledged: true`, that response's `version` as
+`notice_version`, and `adult_confirmed: true` when adult-only eligibility is enabled.
+These declarations must reflect the user's actual acknowledgment.
+
+API keys: `GET/POST /api_keys` (Bearer). Registered users are developers; registration
+does not grant an administrator role. Translation is blocked when required privacy
+acknowledgment is missing, stale, or withdrawn.
 
 ## Billing
 
@@ -60,6 +67,6 @@ Legacy `/translate` routes are compatibility adapters. Legacy Razorpay verificat
 
 ## Ops
 
-`GET /health` → `{ "status": "ok", "service": "indicsetu" }`
+`GET /health` includes `status`, `service`, `env`, and `models_loaded`. Wait for startup to complete and `models_loaded` to be true before translation checks.
 
 `GET /v1/admin/metrics` returns inference request, failure, rejection, and latency metrics for an admin token.

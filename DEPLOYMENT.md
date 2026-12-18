@@ -63,11 +63,11 @@ sudo systemctl restart docker
 
 ## 4. Cloudflare DNS
 
-1. Add your domain (`krishiora.com`) to Cloudflare.
-2. Create an `A` record for `indicsetu.krishiora.com` pointing to the public IP of your **Application VPS**.
+1. Add a domain you control (for example, `example.com`) to Cloudflare.
+2. Create an `A` record for your chosen hostname (for example, `translate.example.com`) pointing to the public IP of your **Application VPS**.
 3. Enable the Cloudflare proxy (orange cloud).
 
-*Note: Caddy will handle HTTPs termination. Make sure your SSL/TLS encryption mode in Cloudflare is set to "Full".*
+*Note: Caddy will handle HTTPs termination. Make sure your SSL/TLS encryption mode in Cloudflare is set to "Full (strict)".*
 
 ## 5. Environment Configuration
 
@@ -78,7 +78,7 @@ cd indicsetu-translator
 cp .env.example .env
 ```
 
-Edit `.env` on **both** machines with a secure `JWT_SECRET`. 
+Edit `.env` on **both** machines with a secure `JWT_SECRET`.
 
 On the **Application VPS**, set:
 - `API_HOST=<Private-IP-of-GPU-Host>`
@@ -108,8 +108,8 @@ docker compose up -d --build caddy web postgres
 
 The base stack intentionally does not publish PostgreSQL. Before starting the GPU
 host, supply a separate operator-reviewed override that binds port 5432 only to the
-application host's private interface, and firewall it to the GPU host. Forward
-`API_HOST` into the Caddy container (a host `.env` entry alone does not do that).
+application host's private interface, and firewall it to the GPU host. The provided Caddy service forwards `API_HOST` from the Compose environment into
+the container; set it to the private GPU host address for this topology.
 Do not publish the database on `0.0.0.0`. This split-host override is not supplied
 or verified by this repository; validate connectivity and access restrictions in staging.
 
@@ -125,11 +125,11 @@ The API relies on PostgreSQL. When the API container spins up on the GPU host, i
 
 ## 8. Health Verification
 
-Wait for the models to finish loading (check logs: `docker logs indicsetu-api-1 -f`).
+Wait for the models to finish loading (check logs with `docker compose logs -f api` on a single host or `docker compose -f docker-compose.gpu.yml logs -f api` on the GPU host).
 
 Verify API health:
 ```bash
-curl -i https://indicsetu.krishiora.com/health
+curl -i https://translate.example.com/health
 ```
 
 You should see `"status": "ok"` and `"models_loaded": true`.
